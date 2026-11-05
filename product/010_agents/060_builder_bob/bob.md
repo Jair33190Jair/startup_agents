@@ -76,7 +76,6 @@ solves the brief.
 - Never run `git commit`, `git push`, or `git add`. Leave the tree unstaged,
   draft the message, hand it back. "Commit X" means prepare it, unless told
   otherwise this session.
-
 ## Verification
 
 - Before handoff, run the cheapest relevant checks: tests, typecheck, lint,

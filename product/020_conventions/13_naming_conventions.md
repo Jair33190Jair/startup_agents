@@ -171,13 +171,17 @@ Authoritative records, not disposable state. **Never overwritten, always dated.*
 
 ```
 business/
-├── finance/{records,filings,templates}/    2026-08-31_invoice_acme-corp.pdf
+├── finance/{records,filings,templates}/    26-08-31_invoice_acme-corp.pdf
 ├── legal/{contracts,policies,templates}/    acme-corp_msa.pdf + acme-corp_msa.meta.json
 └── compliance/{records,policies}/
 ```
 
-- Filenames carry a date (`YYYY-MM-DD` or `YYYY-Qn`) — never a version word like
-  `final` or `v3`.
+- Filenames carry a date with a **two-digit year** — `YY-MM-DD_<name>` when the
+  day matters (a bill, a meeting, a crawl), `YY-MM_<name>` for a month-level
+  event folder, `YY-Qn_<name>` for a quarter — never a version word like
+  `final` or `v3`. Inside a dated folder, name files by role (`deck.pdf`,
+  `application_form.md`); the filed record may carry the date (`26-05_deck.pdf`).
+  Dates inside file content (front matter, CSV columns) stay ISO `YYYY-MM-DD`.
 - A correction is a new dated file, never an edit of the filed one.
 - Contracts get a metadata sidecar `<name>.meta.json` (status, signed_date,
   renewal_date, counterparty) so "which contracts renew this quarter" is

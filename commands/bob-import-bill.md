@@ -39,10 +39,10 @@ date,vendor,bill_number,category,amount_chf
 Supported vendors: Infomaniak, Exoscale, and spusu. The script extracts text locally
 with `pdftotext`; do not invoke `/ai-file2md` or infer missing invoice values.
 
-Canonical dates and filenames use ISO format:
+Register dates use ISO `YYYY-MM-DD`; file names use a two-digit year:
 
 ```text
-YYYY-MM-DD_vendor_bill-number.pdf
+YY-MM-DD_vendor_bill-number.pdf
 ```
 
 ## Completion

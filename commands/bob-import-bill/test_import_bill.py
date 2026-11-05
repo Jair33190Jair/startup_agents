@@ -49,7 +49,7 @@ class ParserTests(unittest.TestCase):
 
     def test_exoscale(self) -> None:
         invoice = import_bill.parse_invoice(EXOSCALE_TEXT)
-        self.assertEqual(invoice.filename, "2026-08-13_exoscale_EXO3147774.pdf")
+        self.assertEqual(invoice.filename, "26-08-13_exoscale_EXO3147774.pdf")
         self.assertEqual(invoice.amount_chf, "5.41")
 
     def test_missing_chf_total_blocks(self) -> None:
@@ -68,7 +68,7 @@ class ParserTests(unittest.TestCase):
                 "2026-08-03", "spusu", "SC-480336/2026", "Telecom", "1.62"
             ),
         )
-        self.assertEqual(invoice.filename, "2026-08-03_spusu_SC-480336-2026.pdf")
+        self.assertEqual(invoice.filename, "26-08-03_spusu_SC-480336-2026.pdf")
 
     def test_unknown_vendor_blocks(self) -> None:
         with self.assertRaisesRegex(import_bill.BillImportError, "unsupported invoice vendor"):
@@ -178,7 +178,7 @@ class ImportTests(unittest.TestCase):
 
     @patch("import_bill.extract_text", return_value=EXOSCALE_TEXT)
     def test_destination_collision_blocks_without_changes(self, _extract: object) -> None:
-        target = self.vendor / "2026-08-13_exoscale_EXO3147774.pdf"
+        target = self.vendor / "26-08-13_exoscale_EXO3147774.pdf"
         target.write_bytes(b"different bill")
         original = self.register.read_bytes()
         with self.assertRaisesRegex(import_bill.BillImportError, "destination already exists"):
@@ -211,7 +211,7 @@ class ImportTests(unittest.TestCase):
         with self.assertRaisesRegex(import_bill.BillImportError, "rolled back"):
             import_bill.import_bill(self.pdf)
         self.assertTrue(self.pdf.is_file())
-        self.assertFalse((self.vendor / "2026-08-13_exoscale_EXO3147774.pdf").exists())
+        self.assertFalse((self.vendor / "26-08-13_exoscale_EXO3147774.pdf").exists())
         self.assertEqual(self.rows(), [])
 
 

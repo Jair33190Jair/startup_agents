@@ -48,7 +48,8 @@ Skip this step for non-Maindi sources.
 Read `~/.claude/product/010_agents/040_compliance_saul/saul.md` and
 `~/.claude/commands/steve-review-legal-doc.md`. Spawn Saul and Steve as
 subagents **in parallel**, briefing each with the full source text, their
-spec (Saul: his agent profile and its Quality Gate; Steve: his command spec),
+spec (Saul: his agent profile, its Quality Gate and Legal Drafting rules,
+including duplication and implementation lock-in; Steve: his command spec),
 and the loaded bundle context content. Instruct Saul's subagent to report
 checks [1] Legal refs and [2] Completeness in the output format below.
 
@@ -87,7 +88,7 @@ Omit the `Release:` line unless `review_only = true`.
 - Missing optional guide → SKIPPED is valid; do not invent checks.
 - Never claim [5] PASS without the PDF subagent having read every page.
 - Never describe document 051 as approved, releasable, signable, or production-ready.
-- Suppress a `<!-- confirm with lawyer: ... -->` finding only when the contiguous
-  metadata comments immediately after it include `<!-- risk-accepted: ... -->`
-  or `<!-- resolved: ... -->` with a substantive value other than `[pending]`.
+- Lawyer questions live in the brief; documents carry only `<!-- Qn: siehe Brief §x -->`
+  markers. Do not report a marked passage as an open question; report an
+  inline `confirm with lawyer` flag as a finding (move it to the brief).
   Instruct subagents accordingly.

@@ -32,9 +32,10 @@ verify-this-mechanically pass.
 - [ ] Every material obligation cites its article in
       `(DSG Art. X Abs. Y)` form (German citation; English
       docs append `— German original`).
-- [ ] Every uncertainty is a *specific, answerable*
-      `<!-- confirm with lawyer: ... -->` flag — never a
-      vague hedge.
+- [ ] Every uncertainty is a *specific, answerable* question in the
+      lawyer brief (assumption, source, fallback), marked in the document
+      only by `<!-- Qn: siehe Brief §x -->` — never a vague hedge or an
+      inline flag.
 - [ ] Every `human_<key>` token used appears in the prompt's
       placeholder table. No rogue placeholders invented.
 - [ ] Facts the bundle map marks `R` for this doc are
@@ -42,6 +43,12 @@ verify-this-mechanically pass.
       here and stated once.
 - [ ] If signed-core / external: no vendor names, no country
       names. Identity and location belong only in Anhang A.
+- [ ] No fact or topic is stated twice, in this doc or across
+      docs: one home, others reference or omit.
+- [ ] Every commitment is outcome-level and required by law or
+      our values. No implementation detail that a software
+      change would invalidate.
+- [ ] Plain, short wording; no jargon beyond statute terms.
 
 ## Pre-output (review)
 

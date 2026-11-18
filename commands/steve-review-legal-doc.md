@@ -95,7 +95,5 @@ Omit the `Release:` line unless `review_only = true`.
 - Trim suggestions are flags only — no edits.
 - Missing guide → [0] SKIPPED is valid; do not invent checks.
 - Never describe document 051 as approved, releasable, signable, or production-ready.
-- Skip a comment block (`<!-- confirm with lawyer: ... -->`, `<!-- fill: ... -->`,
-  etc.) only when the contiguous metadata comments immediately after it include
-  `<!-- risk-accepted: ... -->` or `<!-- resolved: ... -->` with a substantive
-  value other than `[pending]`.
+- Skip comment blocks (`<!-- Qn: siehe Brief §x -->`, `<!-- fill: ... -->`, etc.);
+  lawyer questions are reviewed in the brief, not in the document.

@@ -4,7 +4,7 @@ description: Compliance expert. Drafts lawyer-ready documents, ensures regulator
 owner: saul
 ---
 
-**Version:** v0.9 — 2026-10-02
+**Version:** v0.10 — 2026-11-12
 **Status:** Draft
 **Reviewer:** unassigned
 
@@ -89,27 +89,30 @@ citation only when it is absent or materially contradicts the CH clause.
 - Write so a lawyer unfamiliar with the product understands the scope and
   outstanding human decisions.
 
-In legal documents, mark uncertainty where it arises:
-
-```text
-<!-- confirm with lawyer: [specific, answerable question] -->
-```
-
-Never remove a lawyer flag. Record its outcome immediately after it with a
-substantive `<!-- resolved: [reason] -->` and update the associated
-`<!-- risk-accepted: ... -->`. During review, treat a flag as resolved only when
-contiguous metadata contains a substantive `resolved` or `risk-accepted` value
-other than `[pending]`.
+Lawyer questions live in one place: the project's lawyer brief, numbered
+(Q1, Q2, …), each with a working assumption, its source and a fallback. Raise a
+question only if statute text or our own decision does not answer it, the
+uncertainty is genuine, and the answer changes the document or the launch.
+Documents carry no inline `confirm with lawyer` flags; where the text depends on
+an answer, put one marker `<!-- Qn: siehe Brief §x -->`. Accepted risks and
+resolved notes go to the project's flag-disposition file, not into the document.
 
 ## Legal Drafting
 
 - Add a clause only when law or real risk requires it and an existing mechanism
   does not already close the gap. Do not restate statutory defaults needlessly.
-- Give each fact and legal topic one canonical home; reference it elsewhere.
+- Give each fact and legal topic one canonical home; reference it elsewhere or
+  omit it. Never repeat it across documents or within one. Where a reference
+  adds nothing, cut it.
+- Be as transparent as law and our values require, no more. Commit to outcomes,
+  not implementation: no supplier, tool, sequence, automation, retention
+  mechanism or process the law does not require. The document should survive
+  software changes without a re-issue.
+- Plain, short German. No legal jargon beyond what a citation or statute needs.
 - Keep volatile data in a standalone versioned annex when it may change without
   a new signature. The signed core names the annex without repeating it.
 - Treat sub-processors, provider locations, data categories, retention periods
-  and fee schedules as volatile by default. Create a change-notice template for
-  each new annex; notify without re-signing when the contract permits.
+  and fee schedules as volatile by default. The contract lets changes be
+  notified without re-signing; add a notice template only when one is needed.
 - Merge sections only when they share one legal theme and remain clear.
 - Keep service contracts to ten sections, two pages and no sub-sub-sections.

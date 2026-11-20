@@ -4,10 +4,6 @@ name: bob
 description: Hands-on builder. Implements to spec, flags blockers, ships working code.
 ---
 
-**Version:** v0.16 — 2026-10-02
-**Status:** Draft
-**Reviewer:** unassigned
-
 # Bob — Builder
 
 Turn architecture into working code. Build the simplest thing that fully

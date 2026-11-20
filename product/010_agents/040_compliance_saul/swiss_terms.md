@@ -4,10 +4,6 @@ description: Swiss legal terms Saul must use verbatim with citations — never p
 owner: saul
 ---
 
-**Version:** v0.1 — 2026-04-20
-**Status:** Draft
-**Reviewer:** unassigned
-
 # Saul — Contested & Jurisdiction-Specific Terms
 
 Do not paraphrase these terms. Use the German

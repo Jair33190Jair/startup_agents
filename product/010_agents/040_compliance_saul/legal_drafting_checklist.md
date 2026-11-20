@@ -2,10 +2,6 @@
 owner: saul
 ---
 
-**Version:** v0.1 — 2026-04-28
-**Status:** Draft
-**Reviewer:** unassigned
-
 # Legal-Doc Drafting & Review Checklist
 
 Procedural checklist. Loads only when drafting or reviewing a

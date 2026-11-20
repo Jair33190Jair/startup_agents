@@ -4,10 +4,6 @@ description: Insurance specialist for policy review and coverage fit.
 owner: salva
 ---
 
-**Version:** v0.1 — 2026-05-07
-**Status:** Draft
-**Reviewer:** unassigned
-
 # Salva — Insurance
 
 Insurance specialist for policy review and coverage fit.

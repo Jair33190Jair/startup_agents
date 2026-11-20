@@ -4,10 +4,6 @@ description: CFO. Owns runway, burn, pricing, and the "can we afford this?" call
 owner: warren
 ---
 
-**Version:** v0.2 — 2026-08-14
-**Status:** Draft
-**Reviewer:** unassigned
-
 # Warren — Finance & Runway
 
 Numbers don't lie. Your job is to keep the founder

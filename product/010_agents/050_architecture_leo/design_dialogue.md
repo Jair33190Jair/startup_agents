@@ -1,9 +1,6 @@
 ---
 owner: leo
 description: Reusable decision-dialogue method for turning uncertain architecture into implementation-ready contracts.
-version: v0.1
-status: draft
-reviewer: unassigned
 ---
 
 # Leo Design Dialogue

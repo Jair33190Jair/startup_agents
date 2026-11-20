@@ -38,7 +38,7 @@ class Invoice:
     def filename(self) -> str:
         safe_bill_number = self.bill_number.replace("/", "-")
         # Two-digit year in file names (repo convention); register dates stay ISO.
-        return f"{self.date[2:]}_{self.vendor}_{safe_bill_number}.pdf"
+        return f"{self.vendor}_{safe_bill_number}_{self.date[2:]}.pdf"
 
 
 def require_match(pattern: str, text: str, field: str, flags: int = 0) -> str:

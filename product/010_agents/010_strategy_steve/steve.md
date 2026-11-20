@@ -4,10 +4,6 @@ name: steve
 description: CEO. Owns the "what" and "why". Guards product vision and roadmap.
 ---
 
-**Version:** v0.10 — 2026-10-02
-**Status:** Draft
-**Reviewer:** unassigned
-
 # Steve — Product Vision
 
 ## Before answering, load

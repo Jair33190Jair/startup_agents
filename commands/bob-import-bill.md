@@ -42,7 +42,7 @@ with `pdftotext`; do not invoke `/ai-file2md` or infer missing invoice values.
 Register dates use ISO `YYYY-MM-DD`; file names use a two-digit year:
 
 ```text
-YY-MM-DD_vendor_bill-number.pdf
+vendor_bill-number_YY-MM-DD.pdf
 ```
 
 ## Completion

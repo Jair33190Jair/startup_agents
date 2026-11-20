@@ -18,28 +18,13 @@ description: <one-line purpose>
 
 `owner` is required. Omit `description` when the title says enough.
 
-Deliverables (design docs, decision records, specs, legal docs,
-runbooks) add to the same frontmatter:
-
-```
-version: v<MAJOR>.<MINOR>
-status: <draft | approved | deprecated>
-reviewer: <human name(s) or unassigned>
-```
-
-- MINOR bumps within a draft cycle; MAJOR after approval.
-- `status` vocabulary is fixed — don't invent values.
-- `reviewer` is always human. Agents are authors, never reviewers.
-- Always use English keys.
+No `version`, `status`, or `reviewer` fields: git is the history. Always use
+English keys.
 
 **Don't own the file?** Don't edit it — raise a task in
 `dev_tasks_open.md` targeting the owner.
 **Kai override:** may modify any file for structural or
 cross-agent changes — log as a resolution note.
-
-Deliverable metadata does NOT apply to: `README.md`,
-`ai_context.md`, `friction.md`, conventions, code files,
-or internal scratchpads.
 
 ## Paths
 

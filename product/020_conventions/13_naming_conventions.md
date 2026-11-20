@@ -34,6 +34,17 @@ placement rules live here because they are naming-adjacent:
   sibling of `apps/`, importable by whoever needs it.
 - **New top-level folder?** Update `README.md` first.
 
+## Folders and files — all of the tree
+
+- **Folders:** plain English nouns, lowercase `snake_case`; no numbers, spaces,
+  or hyphens.
+- **Files:** say what the file is; never repeat the folder name
+  (`legal/documents/`, not `legal/legal_docs/`). ASCII only (`abschaetzung`, not
+  `abschätzung`) — umlauts and spaces break tools on other operating systems.
+- **Numbers** only for identity or sequence: ADRs, workflow steps, `00_`
+  catalogs, document and catalog IDs (`071_…`, `01_de_dsg`).
+- **Vocabulary:** use the project's glossary; never coin parallel names.
+
 ## `apps/` — product code
 
 Each app follows its own framework's idioms (React component conventions, route
@@ -165,23 +176,24 @@ runs/
 **The chain:** `verb_object.py` → `verb_object()` → `Type` → `artifact.json`
 (in `runs/<session_id>/`) → `artifact.schema.json` (in `pipeline/<stage>/`).
 
-## `business/` — finance, legal, compliance
+## `records/` — signed, sent, filed
 
-Authoritative records, not disposable state. **Never overwritten, always dated.**
+Authoritative records, not disposable state. They live in the `records/` folder
+of their domain (`finance/records/`, `legal/records/`). **Never overwritten,
+always dated.**
 
 ```
-business/
-├── finance/{records,filings,templates}/    26-08-31_invoice_acme-corp.pdf
-├── legal/{contracts,policies,templates}/    acme-corp_msa.pdf + acme-corp_msa.meta.json
-└── compliance/{records,policies}/
+finance/records/    invoice_acme-corp_26-08-31.pdf
+legal/records/      acme-corp_msa.pdf + acme-corp_msa.meta.json
 ```
 
-- Filenames carry a date with a **two-digit year** — `YY-MM-DD_<name>` when the
-  day matters (a bill, a meeting, a crawl), `YY-MM_<name>` for a month-level
-  event folder, `YY-Qn_<name>` for a quarter — never a version word like
-  `final` or `v3`. Inside a dated folder, name files by role (`deck.pdf`,
-  `application_form.md`); the filed record may carry the date (`26-05_deck.pdf`).
-  Dates inside file content (front matter, CSV columns) stay ISO `YYYY-MM-DD`.
+- The date goes at the **end**, with a **two-digit year** — `<name>_YY-MM-DD`
+  when the day matters (a bill, a meeting, a download, a crawl), `<name>_YY-MM`
+  for a month-level event, `<name>_YY-Qn` for a quarter. Living docs carry no
+  date; git is their history. Never a version word like `final` or `v3`. Inside
+  a dated folder, name files by role (`deck.pdf`, `application_form.md`); the
+  filed record may carry the date (`deck_26-05.pdf`). Dates inside file content
+  (front matter, CSV columns) stay ISO `YYYY-MM-DD`.
 - A correction is a new dated file, never an edit of the filed one.
 - Contracts get a metadata sidecar `<name>.meta.json` (status, signed_date,
   renewal_date, counterparty) so "which contracts renew this quarter" is
@@ -197,7 +209,7 @@ Freeform, low ceremony.
 - The repo README is the single source of truth for structure and naming.
   `CLAUDE.md` only points to it — a stub, not a copy. Update one file so the two
   never drift.
-- State routing rules directly ("contract? → `business/legal/contracts/`"), not
+- State routing rules directly ("contract? → `legal/records/`"), not
   as a passive folder list. An agent acts on instructions, not on inferred
   intent.
 - State the **don'ts** explicitly ("never put runtime data in `pipeline/`",

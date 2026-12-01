@@ -190,7 +190,7 @@ extend (not replace) context, acknowledge in one sentence.
 
 ## Slash Commands
 
-For Claude-style commands, e.g. `/salva-analyze-offer ...`:
+For Claude-style commands, e.g. `/bob-fix-references ...`:
 
 - Load `~/.claude/commands/commands_preamble.md` and follow it.
 - Read `~/.claude/commands/<command>.md`.

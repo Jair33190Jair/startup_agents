@@ -135,13 +135,13 @@ agent domain-path table:
 | Warren | finance/ |
 ```
 
-A domain folder adds its own `README_AI.md` only when it has context beyond the
-root file. Keep the load chain to two hops or fewer.
+There is no `README_AI.md`: `README.md` serves humans and agents. A domain
+folder has its own `README.md` only when it has context beyond the root file.
+Keep the load chain to two hops or fewer.
 
-Note: the brigade invocation contract (`~/.claude/CLAUDE.md`,
-`~/.claude/product/README.md`) still loads a project-root `README_AI.md` by
-name. Until that is harmonized, a brigade project keeps `README_AI.md` as the
-canonical file, or makes it a one-line stub pointing to `README.md`.
+Note: the invocation contract (`~/.claude/CLAUDE.md`) still loads a legacy
+`README_AI.md` when a project has one. Migrate by merging it into `README.md`
+and deleting it.
 
 ## Worked example — maindi
 
@@ -159,7 +159,7 @@ canonical file, or makes it a one-line stub pointing to `README.md`.
 | `030_architecture/`, runbooks, `080_reviews/instructions` | `architecture/`, `architecture/reviews/` |
 | `060_operations/` local_dev, deployment, cheat sheets | the app's `README.md` (`apps/`) |
 | `product/060_app/` (backend incl. `app/pipeline/`, frontend, infra, invoice_pipeline), `070_site/landing_page/` | `apps/`, `apps/landing-page/` |
-| `README.md`, `README_AI.md` (stub), `CLAUDE.md` (stub), `dev_tasks_*.md`, `stack.md`, `Makefile` | repo root |
+| `README.md`, `CLAUDE.md` (stub), `dev_tasks_*.md`, `stack.md`, `Makefile` | repo root |
 
 Names inside keep ADR, workflow-step, `00_` catalog and document-ID numbers;
 domain folders lose theirs. Dates go at the end of a name (13).

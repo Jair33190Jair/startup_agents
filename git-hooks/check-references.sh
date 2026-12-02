@@ -17,22 +17,38 @@ cd "$repo"
 
 if [[ "$mode" == "--cached" ]]; then
   rename_cmd=(git diff --cached --diff-filter=R --name-status)
-  grep_cmd=(git grep --cached -F -l)
+  grep_base=(git grep --cached)
 else
   rename_cmd=(git diff --diff-filter=R --name-status)
-  grep_cmd=(git grep -F -l)
+  grep_base=(git grep)
 fi
 
 renames=$("${rename_cmd[@]}" | awk '{print $2 "\t" $3}' | sort -u)
 
+grep_cmd=("${grep_base[@]}" -l)
 found_any=0
 
 if [[ -n "$renames" ]]; then
-  while IFS=$'\t' read -r old_path new_path; do
-    still_exists=$(git ls-files -- "$old_path" "$old_path/*")
-    [[ -n "$still_exists" ]] && continue
+  # Old paths that no longer exist, one fixed-string search for all of them:
+  # per-rename `git grep` is minutes on a 1000+ file restructure.
+  old_paths=$(while IFS=$'\t' read -r old_path _; do
+    [[ -z "$(git ls-files -- "$old_path" "$old_path/*")" ]] && printf '%s\n' "$old_path"
+  done <<< "$renames")
 
-    hits=$("${grep_cmd[@]}" -- "$old_path" 2>/dev/null || true)
+  # dev_tasks_closed.md is a dated record: old paths stay.
+  # `file:matched_old_path` pairs, then the precise check only on those.
+  pairs=$("${grep_base[@]}" -F -o -f <(printf '%s\n' "$old_paths") -- . ':!dev_tasks_closed.md' 2>/dev/null \
+    | sort -u || true)
+
+  while IFS=$'\t' read -r old_path new_path; do
+    grep -qxF -- "$old_path" <<< "$old_paths" || continue
+    # Skip hits where old_path is only the tail of a longer path (bare
+    # `cheatsheet.md` inside `apps/cheat_sheets/cheatsheet.md`).
+    pattern="(?<![A-Za-z0-9_-]/)(?<![A-Za-z0-9_-])$(printf '%s' "$old_path" | sed 's/[][\\.*^$+?(){}|\/-]/\\&/g')"
+    hit_files=$(awk -v m="$old_path" '{ n = length(m) + 1; if (substr($0, length($0) - n + 1) == ":" m) print substr($0, 1, length($0) - n) }' <<< "$pairs")
+    [[ -z "$hit_files" ]] && continue
+    mapfile -t hit_files <<< "$hit_files"
+    hits=$("${grep_cmd[@]}" -P -e "$pattern" -- "${hit_files[@]}" 2>/dev/null || true)
     if [[ -n "$hits" ]]; then
       if [[ $found_any -eq 0 ]]; then
         echo ""

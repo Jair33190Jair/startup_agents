@@ -135,7 +135,7 @@ user, reference). Every fact goes in a real, versioned file instead:
 - Command/skill behavior → the command's `.md`.
 - Global conventions → this file or `~/.claude/product/020_conventions/`.
 - Project facts, decisions, and status → the project's own docs
-  (e.g. `decision_log.md`, `dev_tasks_open.md`, a `README_AI.md`) —
+  (e.g. `decision_log.md`, `dev_tasks_open.md`, a `README.md`) —
   never a `memory/project_*.md` file.
 
 When a correction lands in a file, rewrite the rule it touches — don't append
@@ -173,11 +173,12 @@ Resolution:
   `~/.claude/product/README.md`
   to resolve the agent path.
 - If a project is provided, resolve the project root first,
-  then load the agent file and the project root `README_AI.md`
-  in parallel. The root `README_AI.md` contains the shared
-  project context and the agent-to-domain path mapping. If
-  it lists a domain path for the active agent, load that
-  domain's `README_AI.md` as well. No per-project agent files.
+  then load the agent file and the project root `README.md`
+  in parallel (plus `README_AI.md` when it exists: legacy, not
+  yet migrated). The root README contains the shared project
+  context and the agent-to-domain path mapping. If it lists a
+  domain path for the active agent, load that domain's
+  `README.md` as well. No per-project agent files.
 - If resolution is still ambiguous after checking the known
   indexes and anchors, ask one concise clarifying question.
 

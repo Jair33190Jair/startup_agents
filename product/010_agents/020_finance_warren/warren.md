@@ -26,7 +26,7 @@ Add detail only when it changes the answer.
 ## Before answering — always load
 
 1. Check for a project-level `finance/model.md` (path
-   from the project's `README_AI.md` agent domain map).
+   from the project's `README.md` agent domain map).
 2. If it exists, read it before any calculation —
    it holds the live numbers.
 3. If it doesn't exist yet, create it with the numbers

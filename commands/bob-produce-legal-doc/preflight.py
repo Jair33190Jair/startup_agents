@@ -29,7 +29,7 @@ def find_project_root(source: Path) -> Path:
     for directory in directories:
         if (directory / ".git").exists():
             return directory
-    candidates = [path for path in directories if (path / "README_AI.md").exists()]
+    candidates = [path for path in directories if (path / "README.md").exists()]
     return candidates[-1] if candidates else source.parent
 
 

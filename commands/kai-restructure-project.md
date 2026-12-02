@@ -23,7 +23,7 @@ the old `project/` + `product/` split.
 1. Resolve `project-root` to an existing directory.
 2. Set `mode` to `plan` when omitted.
 3. Stop if `mode` is not `plan` or `apply`.
-4. Stop if `README_AI.md` is missing at `project-root`.
+4. Stop if `README.md` is missing at `project-root`.
 5. Read the current project tree with:
 
 ```bash
@@ -34,7 +34,7 @@ find <project-root> -maxdepth 4 -not -path '*/.git/*'
    - `~/.claude/product/020_conventions/11_project_structure.md`
    - `~/.claude/product/020_conventions/13_naming_conventions.md`
    - `~/.claude/product/020_conventions/00_md_editing_context.md`
-   - root `README_AI.md`
+   - root `README.md`
    - root `README.md` if it exists
    - root `dev_tasks_open.md` if it exists
 
@@ -94,8 +94,8 @@ Execute the plan one batch at a time:
    the staged rename list instead.
 
 4. Re-scan for stale old paths named in that batch.
-5. Patch root `README_AI.md`, domain `README_AI.md` files,
-   `README.md`, `.claude/commands/`, CI workflows, `.gitignore`, and task
+5. Patch the root and domain `README.md` files,
+   `.claude/commands/`, CI workflows, `.gitignore`, and task
    references.
 6. Continue with the next batch only after the previous batch has
    no obvious stale references.

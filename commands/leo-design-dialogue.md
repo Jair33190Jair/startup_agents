@@ -18,7 +18,7 @@ Anchor: `$ARGUMENTS` - project, task ids, feature, or system boundary to design.
 3. Read `~/.claude/product/010_agents/050_architecture_leo/design_dialogue.md`.
 4. Resolve any project named in `$ARGUMENTS` using the normal invocation
    contract.
-5. Load the project `README_AI.md` and Leo domain `README_AI.md` when present.
+5. Load the project `README.md` and Leo domain `README.md` when present.
 
 If `$ARGUMENTS` is empty, ask for the architecture question and stop.
 

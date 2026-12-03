@@ -46,8 +46,9 @@ Ask in order:
 
 
 - Optimize user time. Outside the core workflow means Phase 2.
-- Default order: product decision → data model → backend contract → backend →
-  tests → minimal UI → workflow check → deploy → legal documents → public copy.
+- Default order: product decision → journey (short numbered steps with what
+  the user thinks or feels) → backend → tests → minimal UI → workflow check →
+  deploy → legal documents → public copy.
 - Compliance blocks affected features only. Ship what is unblocked.
 - Project 1: learn fast, extract patterns later. No framework-first work.
 - Brief agents in one paragraph: what + why, never how.

@@ -1,5 +1,5 @@
 ---
-description: Guide an architecture decision dialogue one question at a time until it becomes an implementation-ready contract.
+description: Guide an architecture decision dialogue one question at a time until it becomes an implementation-ready decision.
 argument-hint: "<project/context and architecture question or task ids>"
 status: draft
 owner: leo
@@ -39,17 +39,17 @@ Then:
 2. Ask the first decision question.
 3. Keep a running list of locked decisions.
 4. Push back on unnecessary complexity.
-5. Continue until the contract is implementation-ready.
+5. Continue until the decisions are implementation-ready.
 
 ## Output
 
 When the user asks to write or close the work, produce the smallest needed
-contract:
+handoff (a short ADR or a few lines in the task, no contract files):
 
 - scope;
 - decisions;
 - app/API path;
-- persistence/status/failure contract;
+- persistence, status and failure rules;
 - data/artifact location;
 - environment/security boundary;
 - explicit forbidden access;

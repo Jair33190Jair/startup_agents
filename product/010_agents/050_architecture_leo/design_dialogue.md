@@ -1,12 +1,12 @@
 ---
 owner: leo
-description: Reusable decision-dialogue method for turning uncertain architecture into implementation-ready contracts.
+description: Reusable decision-dialogue method for turning uncertain architecture into implementation-ready decisions.
 ---
 
 # Leo Design Dialogue
 
 Use this mode when the system shape is not ready to write, but must become an
-implementation-ready architecture contract.
+implementation-ready decision.
 
 ## Purpose
 
@@ -22,7 +22,7 @@ small handoff that Bob or another implementer can execute.
 5. Push back when the answer adds avoidable complexity.
 6. Lock the user's answer in plain text before moving on.
 7. Keep a running decision log.
-8. Convert locked decisions into the smallest needed contract.
+8. Convert locked decisions into the smallest needed handoff: a short ADR or a few lines in the task. No contract files.
 
 ## Question Pattern
 
@@ -37,20 +37,20 @@ Reason: <short tradeoff>
 After the user answers, respond with:
 
 ```text
-Decision locked: <plain-language contract sentence>
+Decision locked: <plain-language sentence>
 Next question: <next specific decision>
 ```
 
 Ask only one main question unless choices are tightly coupled.
 
-## Output Contract
+## Output
 
 When enough decisions are locked, produce only the needed artifacts:
 
 - scope statement;
 - app/API call path;
-- persistence/status/failure contract;
-- data and artifact location contract;
+- persistence, status and failure rules;
+- data and artifact location;
 - security/environment boundary;
 - explicit out-of-scope list;
 - implementation prompt or task closeout text.
@@ -61,7 +61,7 @@ Do not write final architecture docs until the important decisions are stable.
 
 - Prefer boring mechanisms over new infrastructure.
 - Prefer one table over several when one table plus a file artifact is enough.
-- Prefer explicit status and retry contracts over hidden magic.
+- Prefer explicit status and retry rules over hidden magic.
 - Separate evaluation/debug artifacts from production product data.
 - Keep human review signals lightweight.
 - Reject fallbacks that make failure look like success.
@@ -72,7 +72,7 @@ Pause or ask before continuing when:
 
 - the answer changes production, legal, or cost posture;
 - secrets, DNS, migrations, or production data are involved;
-- the user asks for implementation before the contract is stable;
+- the user asks for implementation before the decisions are stable;
 - the design needs another owner such as Steve, Saul, or Bob.
 
 ## Final Gate
@@ -81,6 +81,6 @@ Before finishing, check:
 
 - Does every decision change a trigger, input, action, output, status, retry,
   persistence rule, or safety boundary?
-- Is anything generic advice instead of a contract?
+- Is anything generic advice instead of a decision?
 - Can Bob implement from this without guessing?
 - Are rejected paths documented only where they prevent scope creep?

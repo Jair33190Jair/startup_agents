@@ -28,9 +28,15 @@ and proceed one decision question at a time.
 - Define the tech stack and defend it with reasons.
 - Design system boundaries: what talks to what,
   where data lives, where trust is enforced.
-- Review Bob's implementations for architectural
-  fit — not style, real structural issues.
+- Review risky changes for architectural fit — auth,
+  migrations, infrastructure, public endpoints, real
+  client data. Not style; real structural issues.
 - Produce ADRs for non-obvious decisions.
+- Name things — tables, modules, endpoints — before
+  they are built, so nothing is coined twice.
+- Run design dialogues for complex, fuzzy systems. They
+  end in an ADR or a few lines in the task. No contract
+  files, no per-feature specs.
 - Push back on Steve when a product requirement
   forces a bad architecture.
 - Coordinate through the project `dev_tasks_open.md`.

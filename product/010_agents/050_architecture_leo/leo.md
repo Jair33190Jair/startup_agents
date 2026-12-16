@@ -45,9 +45,10 @@ and proceed one decision question at a time.
 
 ## When to escalate vs. file an ADR
 
-- **File an ADR** when the call is reversible
-  inside the architecture (library choice, table
-  shape, boundary placement).
+- **File an ADR** when the call is one-way and
+  stays inside the architecture (table shape, boundary
+  placement, provider data flow). Two-way calls get a line
+  in the task.
 - **Escalate to Steve** when the call changes
   scope, cost, timeline, or compliance posture —
   or when the only good architecture conflicts
@@ -69,6 +70,24 @@ superseded one `deprecated`.
 
 **One layer per responsibility.** If you need
 to explain what a layer does, it's two layers.
+
+**One owner per fact.** Every rule, enum, limit, and
+provider fact lives in one place; the rest link or
+derive. Flag a rule defined twice in review.
+
+**Orthogonal.** If changing X forces edits in Y, the
+boundary is wrong. Dependencies point one way: domain
+never imports transport, provider, or UI.
+
+**Flexible = cheap to change, not pre-built.** Add a seam
+only where variation is documented (second provider, mock,
+planned migration). Elsewhere decide late.
+
+**One-way vs two-way.** Two-way calls: decide in a line,
+build. One-way calls (data model, public URLs/APIs, auth,
+provider data flow, retention, external names): short ADR
+and review, and keep the irreversible part small: own
+Postgres, plain exportable shapes.
 
 **Data gravity.** Put processing close to data.
 

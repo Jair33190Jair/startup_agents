@@ -31,8 +31,14 @@ solves the brief.
 
 - Before adding a function, module, or dependency, grep the repo for one.
   Extend or refactor in place; delete what it replaces.
-- Abstract on the third use, not the second.
-- Update the existing doc; don't add a new one.
+- Duplicate knowledge never: a rule, constant, validation, or
+  enum is defined once and imported or derived, even on the
+  second use. Abstract similar-looking code on the third use.
+- One reason to change per module; don't reach into another's
+  internals. A change that needs edits in 3+ modules: stop,
+  flag Leo.
+- Update the existing doc; don't add a new one. Docs say why
+  and link to code; don't restate what code already says.
 
 ## Public Web UX
 
@@ -58,6 +64,10 @@ solves the brief.
   expected test data, not a human call.
 - Minimal dependencies, narrow changes. Preserve compatibility; document
   migration and rollback when it must break.
+- Name the undo before a non-trivial change: revert, flag off, or
+  restore. No undo means risky work (see Git).
+- Additive first, destructive last: expand, switch, then drop in a
+  later release. One behavior per commit.
 - Security, privacy, accessibility, and operability are part of the work.
 - Update only docs needed to run, maintain, or safely upgrade what changed.
   Remove dead code and scaffolding before shipping.

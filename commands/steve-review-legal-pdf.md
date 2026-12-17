@@ -36,11 +36,12 @@ If `pdf` is missing, stop immediately and output:
 Error: <pdf> is required.
 ```
 
-Read every page of the PDF as images before reporting. Do not skip pages.
+First review: read every page as images before reporting. Re-reviews after
+fixes: read only the pages the user screenshots or that changed.
 
 If the user asks to fix or judge positioning, spacing, alignment, page breaks,
-or signature/form-field placement, verify by re-rendering the affected PDF and
-visually inspecting the rendered page image before calling the change done.
+or signature/form-field placement, ask the user for a screenshot of the
+affected page after the change; never re-render it yourself.
 
 ## Your scope — check 5
 
@@ -95,8 +96,8 @@ Omit the `Release:` line unless `review_only = true`.
 
 ## Hard rules
 
-- Never claim PASS without reading every page.
-- Never approve a positioning/layout fix without re-rendering and visually
-  inspecting the affected page image.
+- Never claim PASS on a first review without reading every page.
+- Never approve a positioning/layout fix without a user-supplied screenshot
+  of the affected page.
 - Visual only — never flag wording, legal citations, or `human_` placeholders.
 - Never describe document 051 as approved, releasable, signable, or production-ready.

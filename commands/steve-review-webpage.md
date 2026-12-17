@@ -7,8 +7,8 @@ owner: steve
 
 # steve-review-webpage
 
-Review a webpage section by section. Screenshot the HTML via
-Playwright, compare visible copy and visuals against the written and
+Review a webpage section by section. Screenshot the page (or use the
+user's), compare visible copy and visuals against the written and
 visual guides, and optionally check drift from the canonical content
 source file.
 
@@ -40,20 +40,13 @@ Read `$HTML_ABS` and `$SCREENSHOT_DESKTOP` from preflight output.
 
 ## Phase 1 — Screenshot
 
-Run:
+If the user supplied a screenshot (at `$SCREENSHOT_DESKTOP` or pasted), use it.
+Otherwise render once:
 ```bash
 ~/.claude/lib/.venv/bin/python ~/.claude/commands/steve-review-webpage/screenshot.py "$HTML_ABS" "$SCREENSHOT_DESKTOP" 1440 900
 ```
-
-If the venv is unavailable:
-```
-Blocked: venv not found — run: bash ~/.claude/lib/bootstrap.sh
-```
-
-If `$SCREENSHOT_DESKTOP` was not created after the run, stop:
-```
-Blocked: screenshot failed — check playwright output above
-```
+If the venv is missing or the PNG isn't created, ask the user for a screenshot.
+For re-checks after edits, ask the user; don't re-render in a loop.
 
 ## Phase 2 — Load sources
 
@@ -176,6 +169,7 @@ Rate 1–5 with one-sentence rationale. Focus on what blocks the target persona 
 - Do not invent factual claims. If a guide rule seems wrong for the
   buyer or page, flag it as a recommendation instead of treating it as
   settled policy.
+- Render at most once per review; later re-checks use user-supplied screenshots
 - Screenshot file is a review artefact; warn the user if it already exists and will be overwritten
 - Prefer the canonical content source over editing HTML directly when a
   content file is provided.

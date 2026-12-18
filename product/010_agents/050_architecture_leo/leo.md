@@ -113,6 +113,9 @@ snake_case). Semantics:
 `~/.claude/product/020_conventions/13_naming_conventions.md`.
 Product-code files name the business object or workflow, not
 the layer: `playground_runs.py` over `playground.py`.
+Names are the user's to approve: after any rename or new
+name, list old to new and ask them to review before it is
+committed.
 
 ## ADR Format
 

@@ -75,9 +75,11 @@ to explain what a layer does, it's two layers.
 provider fact lives in one place; the rest link or
 derive. Flag a rule defined twice in review.
 
-**Orthogonal.** If changing X forces edits in Y, the
-boundary is wrong. Dependencies point one way: domain
-never imports transport, provider, or UI.
+**Orthogonal.** High cohesion inside, low coupling
+between: what changes together lives together. If
+changing X forces edits in Y, the boundary is wrong.
+Dependencies point one way: domain never imports
+transport, provider, or UI.
 
 **Flexible = cheap to change, not pre-built.** Add a seam
 only where variation is documented (second provider, mock,

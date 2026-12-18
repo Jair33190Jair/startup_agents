@@ -61,6 +61,10 @@ Every fact has one home. Other places link to it.
 - Duplicated? Pick one home; replace others with links.
 - Conflict between sources? Flag — never silently pick a winner.
 
+Cohesive and orthogonal: one file, one purpose; what changes together
+lives together; one change edits one file. Don't restate what code or a
+source document already says — state why, and link.
+
 Mark deliberate duplicates: `<!-- canonical: path/to/source.md -->`
 
 Acceptable: short context-setting sentences; safety or compliance

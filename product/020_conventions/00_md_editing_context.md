@@ -46,6 +46,12 @@ human_company_name
 
 Only where the value genuinely varies. Never resolve in copies.
 
+### No tables
+
+Never write markdown tables. Use headers (bold or italic for labels),
+numbered lists or bullets: one item per line, its attributes as short
+nested bullets. Applies to documents and to replies.
+
 ### AI / human boundary
 
 ```

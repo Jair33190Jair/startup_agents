@@ -46,4 +46,3 @@ for ordinary personal data.
 `Art. 6(2) + Annex III`
 Systems supporting clinical decisions in
 healthcare contexts.
-Flag all AI Act obligations per `02_conventions/06_flags.md`.

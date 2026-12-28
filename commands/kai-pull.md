@@ -8,15 +8,17 @@ version. Plain words only: the user never needs to see a git term.
 
 ## Execute
 
-1. Run `git status` and check for unsent commits. Unsent changes: say
-   "You have changes that are not sent yet. Run `/kai-push` first." Stop.
-2. Switch to `main` and run `git pull --ff-only`. Delete the local branch
-   you left if it is already merged.
-3. Run `git -C ~/.claude pull --ff-only`.
-4. Reply in one or two lines: what is new, from `git log --oneline` of the
-   incoming commits, or "Already up to date."
+1. For the current project repo and then `~/.claude`, check the status and
+   current branch. Switch to `main` if necessary; if Git refuses, stop and
+   explain what needs attention. Never delete the branch left behind.
+2. In each repo, run `git pull --no-rebase`. Keep local edits and commits;
+   Git merges diverged commits when possible. If the pull fails or a merge
+   has conflicts, stop and identify the repo and files needing attention.
+   Leave any conflicted merge in place for review.
+3. Report the result for both repos and summarize incoming commits, or say
+   "Already up to date." Do not push.
 
 ## Never
 
-- Discard, stash, or overwrite the user's changes. If a pull fails, say
-  so in one sentence and stop.
+- Discard, stash, or overwrite the user's changes, or resolve conflicts
+  without the user. Do not report a repo as updated if it was not reached.

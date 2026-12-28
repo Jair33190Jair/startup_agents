@@ -1,6 +1,6 @@
 ---
 owner: kai
-description: Get the latest version of the project and the agents. For people who don't use the terminal.
+description: Get the latest version of the project and the agents, on main. Use when the user says "pull" or "get the latest".
 ---
 
 Update the current project repo and `~/.claude` to the latest merged

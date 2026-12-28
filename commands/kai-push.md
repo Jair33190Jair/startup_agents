@@ -1,6 +1,6 @@
 ---
 owner: kai
-description: Commit my changes and send them to GitHub in one step. For people who don't use the terminal.
+description: Commit my changes and send them to GitHub in one step, on main. Use when the user says "push my changes" or "send my changes".
 argument-hint: "[short note on what changed]"
 ---
 
@@ -30,4 +30,5 @@ current branch. Plain words only: the user never needs to see a git term.
 
 ## Never
 
+- Create a branch or a pull request.
 - Force-push or rewrite history.

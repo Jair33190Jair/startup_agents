@@ -221,5 +221,9 @@ For Claude-style commands, e.g. `/bob-fix-references ...`:
 - Treat the rest of the invocation as `$ARGUMENTS`.
 - Run the command spec in order and obey its output rules.
 
+Plain requests count as commands: "push my changes" runs `/kai-push`,
+"get the latest" or "pull" runs `/kai-pull`. Both work on `main`, never
+on a branch.
+
 Project-local commands may live in `<project>/.claude/commands/`.
 Use the project-local command only when no global command exists.

@@ -192,10 +192,11 @@ User summons agents with one of these forms:
 Resolution:
 
 - If a path is provided, read that agent file directly.
-- If only an agent name is provided, use
-  `~/.claude/product/README.md`
-  to resolve the agent path.
-- If a project is provided, resolve the project root first,
+- Resolve agent names using `~/.claude/product/README.md`.
+- If no project is named or already established in the conversation, default
+  to maindi. Use the open maindi project root, or `~/maindi` from setup;
+  if neither exists, locate the maindi repo before asking.
+- For the named, established, or default project, resolve its root first,
   then load the agent file and the project root `README.md`
   in parallel (plus `README_AI.md` when it exists: legacy, not
   yet migrated). The root README contains the shared project

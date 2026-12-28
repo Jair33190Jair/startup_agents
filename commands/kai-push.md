@@ -1,11 +1,11 @@
 ---
 owner: kai
-description: Send my changes to GitHub as a pull request. For people who don't use the terminal. Never touches main.
+description: Commit my changes and send them to GitHub in one step. For people who don't use the terminal.
 argument-hint: "[short note on what changed]"
 ---
 
-Send the changes in the current project repo for review. Plain words only:
-the user never needs to see a git term.
+Commit and push the changes in the current project repo, straight to the
+current branch. Plain words only: the user never needs to see a git term.
 
 ## Execute
 
@@ -13,18 +13,16 @@ the user never needs to see a git term.
 2. Stop and ask before sending anything that looks like real client data,
    a secret, or a file the user did not touch (`maindi_private`, `.env`,
    keys, a client's invoice or profile).
-3. On `main`: create the branch `<yy-mm-dd>-<two-word-slug>` from the
-   changes. On any other branch: stay on it.
-4. Commit all changes. The message is one line: what changed and why,
-   from `$ARGUMENTS` when given.
-5. Push the branch. If pre-commit fails, fix once and retry. If it still
-   fails, explain the problem in one sentence and stop.
-6. Open a pull request with `gh pr create`: a short title and two lines of
-   body. An open pull request for this branch already: the push updated it.
-7. Reply with the pull request link and one line: "Jair reviews and
-   merges it."
+3. Commit all changes. The message is one line: what changed and why,
+   from `$ARGUMENTS` when given. Separate kinds of change with ` + `, e.g.
+   `setup: extension list + mac fixes`.
+4. Push. If pre-commit fails, fix once and retry. If it still fails,
+   explain the problem in one sentence and stop.
+5. If the push is rejected because others pushed first, run
+   `git pull --rebase` once and push again. A conflict: explain it in
+   one sentence and stop.
+6. Reply in one line: what was sent.
 
 ## Never
 
-- Push to `main`, force-push, or rewrite history.
-- Merge the pull request. Jair does.
+- Force-push or rewrite history.

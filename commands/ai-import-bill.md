@@ -1,11 +1,11 @@
 ---
-description: Import one Infomaniak, Exoscale, or spusu PDF invoice into the nearest expense register.
+description: Import one Infomaniak, Exoscale, spusu, Anthropic, OpenAI, or Suisse IT PDF invoice into the nearest expense register.
 argument-hint: <invoice.pdf> [--dry-run]
 status: draft  # human flips to `stable` when satisfied
-owner: bob
+owner: bob  # Bob maintains; Bob and Warren may run it
 ---
 
-# /bob-import-bill
+# /ai-import-bill
 
 Rename one supported PDF invoice and add its minimal accounting row to the
 nearest ancestor `expenses_register.csv`.
@@ -22,7 +22,7 @@ Reject missing files, extra paths, and unsupported options.
 Run:
 
 ```bash
-python3 ~/.claude/commands/bob-import-bill/import_bill.py <invoice.pdf> [--dry-run]
+python3 ~/.claude/commands/ai-import-bill/import_bill.py <invoice.pdf> [--dry-run]
 ```
 
 The script owns extraction, validation, renaming, duplicate detection, register
@@ -36,7 +36,7 @@ The nearest ancestor register must have exactly:
 date,vendor,bill_number,category,amount_chf
 ```
 
-Supported vendors: Infomaniak, Exoscale, and spusu. The script extracts text locally
+Supported vendors: Infomaniak, Exoscale, spusu, Anthropic, OpenAI, and Suisse IT. Zero-amount invoices import; negative ones (credit notes) block.
 with `pdftotext`; do not invoke `/ai-file2md` or infer missing invoice values.
 
 Register dates use ISO `YYYY-MM-DD`; file names use a two-digit year:

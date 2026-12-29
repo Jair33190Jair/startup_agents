@@ -62,8 +62,9 @@ def chf_amount(value: str) -> str:
         cents = amount.quantize(Decimal("0.01"))
     except InvalidOperation as exc:
         raise BillImportError(f"invalid CHF amount: {value}") from exc
-    if amount <= 0:
-        raise BillImportError("invoice amount must be positive")
+    # Zero invoices (free tier, credit-covered) are real documents; negatives are credit notes.
+    if amount < 0:
+        raise BillImportError("invoice amount is negative (credit note?)")
     if cents != amount:
         raise BillImportError(f"CHF amount has fractions of a cent: {value}")
     return f"{cents:.2f}"
@@ -84,6 +85,8 @@ def parse_infomaniak(text: str) -> Invoice:
         category = "Domains and hosting"
     elif re.search(r"Email Service\s*:", text):
         category = "Email"
+    elif re.search(r"Ai-Tools\b", text):
+        category = "AI tools"
     else:
         raise BillImportError("unsupported Infomaniak product category")
     return Invoice(date, "infomaniak", bill_number, category, amount)
@@ -117,6 +120,33 @@ def parse_spusu(text: str) -> Invoice:
     return Invoice(date, "spusu", bill_number, "Telecom", amount)
 
 
+def parse_stripe(text: str, vendor: str) -> Invoice:
+    # Anthropic and OpenAI both issue Stripe-style invoices.
+    bill_number = require_match(
+        r"Invoice number\s+([A-Z0-9]+-\d+)", text, f"{vendor} invoice number"
+    )
+    date = iso_date(
+        require_match(r"Date of issue\s+(\w+ \d{1,2}, \d{4})", text, "invoice date"),
+        "%B %d, %Y",
+    )
+    amount = chf_amount(require_match(
+        r"^\s*Total\s+CHF\s*([\d'.,]+)", text, "gross CHF total", re.MULTILINE
+    ))
+    return Invoice(date, vendor, bill_number, "AI tools", amount)
+
+
+def parse_suisse_it(text: str) -> Invoice:
+    bill_number = require_match(r"Belegnummer\s+(\d+)", text, "Suisse IT receipt number")
+    date = iso_date(
+        require_match(r"Belegdatum\s+(\d{2}\.\d{2}\.\d{4})", text, "invoice date"),
+        "%d.%m.%Y",
+    )
+    amount = chf_amount(require_match(
+        r"Total inkl\. MwSt\.\s*CHF\s*([\d'.,]+)", text, "gross CHF total"
+    ))
+    return Invoice(date, "suisse-it", bill_number, "Software", amount)
+
+
 def parse_invoice(text: str) -> Invoice:
     if "Infomaniak Network SA" in text:
         return parse_infomaniak(text)
@@ -124,6 +154,12 @@ def parse_invoice(text: str) -> Invoice:
         return parse_exoscale(text)
     if "spusu AG" in text:
         return parse_spusu(text)
+    if "Anthropic Ireland" in text:
+        return parse_stripe(text, "anthropic")
+    if "OpenAI Ireland" in text:
+        return parse_stripe(text, "openai")
+    if "Suisse IT GmbH" in text:
+        return parse_suisse_it(text)
     raise BillImportError("unsupported invoice vendor")
 
 

@@ -35,6 +35,30 @@ Gesamtbetrag inkl. MWST                                 CHF 1.62
 Ihr spusu Service-Team
 """
 
+ANTHROPIC_TEXT = """
+Invoice
+Invoice number     9BF0758D-24645374
+Date of issue      December 21, 2026
+Anthropic Ireland, Limited
+Total excluding tax                           CHF15.73
+Total                                         CHF17.00
+"""
+
+OPENAI_TEXT = """
+Invoice number VDCUUZMV-0001
+Date of issue  August 20, 2026
+OpenAI Ireland Limited
+Total excluding tax                                CHF38.00
+Total                                              CHF41.08
+"""
+
+SUISSE_IT_TEXT = """
+Suisse IT GmbH, Badenerstrasse 13, CH-5200 Brugg
+Belegnummer                         1004
+Belegdatum                    07.12.2026
+Total inkl. MwSt.       CHF 29.00
+"""
+
 
 class ParserTests(unittest.TestCase):
     def test_infomaniak(self) -> None:
@@ -51,6 +75,21 @@ class ParserTests(unittest.TestCase):
         invoice = import_bill.parse_invoice(EXOSCALE_TEXT)
         self.assertEqual(invoice.filename, "exoscale_EXO3147774_26-08-13.pdf")
         self.assertEqual(invoice.amount_chf, "5.41")
+
+    def test_anthropic_openai_suisse_it(self) -> None:
+        a = import_bill.parse_invoice(ANTHROPIC_TEXT)
+        self.assertEqual(a.row(), dict(zip(import_bill.HEADER, (
+            "2026-12-21", "anthropic", "9BF0758D-24645374", "AI tools", "17.00"))))
+        self.assertEqual(a.filename, "anthropic_9BF0758D-24645374_26-12-21.pdf")
+        o = import_bill.parse_invoice(OPENAI_TEXT)
+        self.assertEqual((o.vendor, o.amount_chf, o.date), ("openai", "41.08", "2026-08-20"))
+        s = import_bill.parse_invoice(SUISSE_IT_TEXT)
+        self.assertEqual(s.filename, "suisse-it_1004_26-12-07.pdf")
+
+    def test_zero_ok_negative_blocks(self) -> None:
+        self.assertEqual(import_bill.chf_amount("0.00"), "0.00")
+        with self.assertRaises(import_bill.BillImportError):
+            import_bill.chf_amount("-1.00")
 
     def test_missing_chf_total_blocks(self) -> None:
         with self.assertRaisesRegex(import_bill.BillImportError, "gross CHF total"):
